@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant &amp; Vellum | QMS, SOPs, User Manuals &amp; Time Trackers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#05386B',
+              light: '#0A4E94',
+              dark: '#032447',
+            },
+            teal: {
+              DEFAULT: '#379683',
+              hover: '#2B7A6A',
+              soft: '#E1F3EE',
+            },
+            mint: {
+              vibrant: '#5CDB95',
+              soft: '#8EE4AF',
+              cream: '#EDF5E1',
+              border: '#CDE3CE',
+            },
+            ink: '#07223B',
+            muted: '#3B586E',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7FBF6;
+      color: #07223B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(5, 56, 107, 0.16);
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-navy selection:text-mint-cream">
+
+  <!-- Top Lead-Magnet Announcement Bar -->
+  <div class="bg-navy-dark text-mint-cream text-xs sm:text-sm py-2.5 px-4 border-b border-navy-light/50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
+      <span class="inline-flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-mint-vibrant animate-pulse"></span>
+        <span>New Release: Grab our <strong>Automated Personal Time &amp; Task Tracker + QMS Starter Checklist</strong> ($0 Free)</span>
+      </span>
+      <button onclick="openLeadMagnetModal()" class="underline decoration-mint-vibrant underline-offset-4 font-bold text-mint-vibrant hover:text-white transition cursor-pointer">
+        Get Free Starter Pack &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar (#05386B Deep Navy) -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md border-b border-navy-light/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3.5 gap-4">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center shadow-sm border border-mint-vibrant/40 group-hover:bg-mint-vibrant group-hover:text-navy transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-editorial text-xl font-bold tracking-tight text-white block leading-none">Verdant &amp; Vellum</span>
+            <span class="text-[10px] uppercase tracking-widest text-mint-soft font-semibold">Operations &amp; Systems Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Category Quick Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-mint-cream/90">
+          <button onclick="navSelectCategory('All')" class="hover:text-mint-vibrant transition cursor-pointer">Browse Templates</button>
+          <button onclick="navSelectCategory('QMS & Compliance')" class="hover:text-mint-vibrant transition cursor-pointer">QMS &amp; Compliance</button>
+          <button onclick="navSelectCategory('SOPs & Manuals')" class="hover:text-mint-vibrant transition cursor-pointer">SOPs &amp; Manuals</button>
+          <button onclick="navSelectCategory('Time Trackers')" class="hover:text-mint-vibrant transition cursor-pointer">Time Trackers</button>
+          <button onclick="navSelectCategory('Freebies')" class="text-mint-vibrant font-bold hover:text-white transition cursor-pointer">Freebies ($0)</button>
+        </nav>
+
+        <!-- Search Bar & Cart Action -->
+        <div class="flex items-center gap-2.5 sm:gap-3 flex-1 sm:flex-initial justify-end">
+          <div class="relative w-full max-w-[200px] sm:max-w-[235px]">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search QMS, SOPs, trackers..."
+              aria-label="Search templates"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-navy-light/70 border border-mint-soft/30 rounded-xl text-white placeholder:text-mint-cream/60 focus:outline-none focus:ring-2 focus:ring-mint-vibrant focus:border-mint-vibrant transition"
+            />
+            <svg class="w-4 h-4 text-mint-soft absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </div>
+
+          <!-- Cart Trigger Button (#379683 Deep Teal) -->
+          <button
+            onclick="toggleCartDrawer(true)"
+            aria-label="Open shopping cart"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal text-white text-sm font-semibold hover:bg-teal-hover transition shadow-sm border border-mint-vibrant/30 cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 text-mint-cream" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-extrabold rounded-full bg-mint-vibrant text-navy">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (#EDF5E1 Mint Cream to #8EE4AF Soft Mint Gradient) -->
+  <section class="relative overflow-hidden border-b border-mint-border bg-gradient-to-br from-mint-cream via-[#E2F3E4] to-mint-soft/45 pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Subtle geometric mint accent -->
+    <div class="hidden lg:block absolute -right-24 -bottom-24 w-[480px] h-[480px] rounded-full bg-mint-vibrant/25 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-teal/30 text-xs font-bold text-teal tracking-wide uppercase shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-mint-vibrant"></span>
+            Verdant Digital Systems &bull; Instant Downloads
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold text-navy leading-[1.08] tracking-tight">
+            Professional Business &amp; Operations Templates.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink/85 max-w-2xl leading-relaxed">
+            Ready-to-use <strong>ISO 9001 QMS frameworks</strong>, <strong>Standard Operating Procedures (SOPs)</strong>, <strong>technical user manuals</strong>, and <strong>automated personal time trackers</strong> engineered to eliminate blank-page setup.
+          </p>
+
+          <!-- Primary (#05386B Navy) & Secondary (#379683 Teal) CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a href="#catalog" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-navy text-white font-semibold text-base hover:bg-navy-light transition shadow-md">
+              <span>Browse All Templates</span>
+              <svg class="w-4 h-4 text-mint-vibrant" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button onclick="openLeadMagnetModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal text-white font-semibold text-base hover:bg-teal-hover transition shadow-md cursor-pointer">
+              <svg class="w-4 h-4 text-mint-cream" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Get Free Starter Pack</span>
+            </button>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-navy/15 max-w-lg">
+            <div>
+              <p class="font-editorial text-2xl font-bold text-navy">$0 – $29</p>
+              <p class="text-xs text-muted font-medium">One-time purchase, lifetime license</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl font-bold text-navy">4 Formats</p>
+              <p class="text-xs text-muted font-medium">Excel, Sheets, Word &amp; Canva</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl font-bold text-navy">4.96 / 5</p>
+              <p class="text-xs text-muted font-medium">Trusted by 4,100+ teams &amp; founders</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Layered Architectural Preview (Spreadsheet + SOP Flowchart + Checklist) -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white/80 backdrop-blur-xs rounded-3xl p-5 sm:p-6 border border-mint-border shadow-xl">
+            <!-- Floating Flowchart Card (Top Right) -->
+            <div class="hidden sm:block absolute -top-5 -right-4 z-10 bg-white rounded-2xl p-3.5 border border-mint-border shadow-lg w-44">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-navy mb-2 flex items-center justify-between">
+                <span>SOP Workflow</span>
+                <span class="w-2 h-2 rounded-full bg-mint-vibrant"></span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 text-[9px] font-bold">
+                <div class="w-full py-1 px-2 rounded bg-navy text-white text-center">1. Intake &amp; Scope</div>
+                <div class="w-0.5 h-2 bg-teal"></div>
+                <div class="px-2.5 py-1 rounded bg-mint-vibrant text-navy text-center">2. QA Gate Check</div>
+                <div class="w-0.5 h-2 bg-teal"></div>
+                <div class="w-full py-1 px-2 rounded bg-teal text-white text-center">3. Sign-Off &amp; Log</div>
+              </div>
+            </div>
+
+            <!-- Main QMS & Operations Dashboard Window -->
+            <div class="bg-white rounded-2xl border border-mint-border overflow-hidden shadow-sm">
+              <div class="bg-navy px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-mint-vibrant"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-mint-soft"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal"></span>
+                </div>
+                <span class="text-[11px] font-medium text-mint-cream/90">ISO_9001_QMS_&_SOP_Control_Hub.xlsx</span>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider text-muted font-bold">QMS Audit &amp; Document Readiness</p>
+                    <p class="font-editorial text-2xl font-bold text-navy">98.5% <span class="text-xs font-sans font-bold text-navy bg-mint-soft/60 px-2.5 py-0.5 rounded-full">Audit Ready</span></p>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-mint-cream text-navy border border-mint-border">CAPA Synced</span>
+                </div>
+
+                <!-- Mini Progress & Checklist Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3 rounded-xl bg-mint-cream/70 border border-mint-border space-y-1.5">
+                    <p class="text-[11px] font-bold text-navy">Active SOPs</p>
+                    <div class="space-y-1 text-[10px] text-ink">
+                      <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-teal text-white inline-flex items-center justify-center text-[8px]">✓</span> SOP-01 Doc Control</div>
+                      <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-teal text-white inline-flex items-center justify-center text-[8px]">✓</span> SOP-04 Internal Audit</div>
+                      <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-navy text-white inline-flex items-center justify-center text-[8px]">✓</span> User Manual v2.4</div>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-mint-cream/70 border border-mint-border flex flex-col justify-between">
+                    <p class="text-[11px] font-bold text-navy">Time &amp; KPI Velocity</p>
+                    <div class="flex items-end gap-1.5 h-10 pt-1">
+                      <div class="w-full bg-mint-soft rounded-t h-4"></div>
+                      <div class="w-full bg-mint-vibrant rounded-t h-6"></div>
+                      <div class="w-full bg-teal rounded-t h-8"></div>
+                      <div class="w-full bg-navy rounded-t h-10"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-mint-border flex items-center justify-between text-xs text-muted">
+                  <span>Includes Excel, Google Sheets, Word &amp; Canva</span>
+                  <button onclick="openLeadMagnetModal()" class="font-bold text-teal hover:text-navy underline cursor-pointer">Try Free &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="catalog" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header & Filter Pills -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Curated Systems &amp; Frameworks</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy mt-1">Explore Digital Templates</h2>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Template Categories">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- Active Filter Status Bar -->
+    <div id="filterStatusBar" class="hidden mb-6 px-4 py-2.5 rounded-xl bg-mint-cream border border-mint-border flex items-center justify-between text-sm">
+      <span id="filterStatusText" class="text-ink"></span>
+      <button onclick="resetFilters()" class="text-xs font-bold text-teal hover:text-navy underline cursor-pointer">Clear Filters</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Product Cards Rendered via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-mint-cream/70 rounded-3xl border border-mint-border">
+      <div class="w-12 h-12 rounded-2xl bg-navy text-mint-vibrant mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+        </svg>
+      </div>
+      <h3 class="font-editorial text-xl font-bold text-navy">No matching templates found</h3>
+      <p class="text-sm text-muted mt-1 max-w-md mx-auto">Try searching for &ldquo;QMS&rdquo;, &ldquo;SOP&rdquo;, &ldquo;Manual&rdquo;, or &ldquo;Time Tracker&rdquo;, or reset category filters.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition cursor-pointer">
+        View All Templates
+      </button>
+    </div>
+  </section>
+
+  <!-- How It Works 3-Step Section -->
+  <section id="how-it-works" class="py-16 sm:py-20 bg-mint-cream/80 border-y border-mint-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal">Streamlined Implementation</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy mt-1">From Download to Audit-Ready in Minutes</h2>
+        <p class="text-sm sm:text-base text-muted mt-2">Built for quality managers, operations leads, founders, and busy professionals—no complex enterprise software needed.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="bg-white p-7 rounded-2xl border border-mint-border shadow-xs">
+          <div class="w-11 h-11 rounded-xl bg-navy text-mint-vibrant font-editorial font-bold text-lg flex items-center justify-center mb-5">
+            01
+          </div>
+          <h3 class="font-editorial text-xl font-bold text-navy mb-2">Download Your Kit</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Select your QMS toolkit, SOP blueprint, user manual, or $0 free time tracker and unlock instant Excel, Google Sheets, Word, and Canva files.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white p-7 rounded-2xl border border-mint-border shadow-xs">
+          <div class="w-11 h-11 rounded-xl bg-teal text-white font-editorial font-bold text-lg flex items-center justify-center mb-5">
+            02
+          </div>
+          <h3 class="font-editorial text-xl font-bold text-navy mb-2">Tailor to Your Workflow</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Insert your company header, customize process flowcharts, or enter your weekly time blocks into pre-built automated dashboards.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white p-7 rounded-2xl border border-mint-border shadow-xs">
+          <div class="w-11 h-11 rounded-xl bg-mint-vibrant text-navy font-editorial font-bold text-lg flex items-center justify-center mb-5">
+            03
+          </div>
+          <h3 class="font-editorial text-xl font-bold text-navy mb-2">Standardize &amp; Scale</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Train new hires faster, pass internal compliance audits with confidence, and duplicate master templates across unlimited internal projects.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section id="faq" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-teal">Questions &amp; Answers</span>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy mt-1">Frequently Asked Questions</h2>
+    </div>
+
+    <div id="faqContainer" class="space-y-3.5">
+      <!-- FAQ items rendered via JS -->
+    </div>
+  </section>
+
+  <!-- Footer (#05386B Deep Navy) -->
+  <footer class="bg-navy text-white pt-16 pb-10 border-t border-navy-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-navy-light/60">
+        <!-- Brand Info -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center border border-mint-vibrant/40">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <span class="font-editorial text-2xl font-bold tracking-tight">Verdant &amp; Vellum</span>
+          </div>
+          <p class="text-sm text-mint-cream/80 max-w-sm leading-relaxed">
+            Precision-engineered digital templates for ISO 9001 QMS compliance, Standard Operating Procedures, technical user manuals, and personal time management.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-mint-vibrant">Template Categories</h4>
+          <ul class="space-y-2 text-sm text-mint-cream/85">
+            <li><button onclick="navSelectCategory('QMS & Compliance')" class="hover:text-mint-vibrant transition cursor-pointer">QMS &amp; Compliance</button></li>
+            <li><button onclick="navSelectCategory('SOPs & Manuals')" class="hover:text-mint-vibrant transition cursor-pointer">SOPs &amp; User Manuals</button></li>
+            <li><button onclick="navSelectCategory('Time Trackers')" class="hover:text-mint-vibrant transition cursor-pointer">Time &amp; Productivity</button></li>
+            <li><button onclick="navSelectCategory('Freebies')" class="hover:text-mint-vibrant transition cursor-pointer">Freebies ($0)</button></li>
+          </ul>
+        </div>
+
+        <!-- Lead-Magnet Newsletter Form -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-mint-vibrant">Free Starter Pack Drop</h4>
+          <p class="text-sm text-mint-cream/85">
+            Get our <strong>Automated Personal Time Tracker &amp; QMS Audit Checklist</strong> sent straight to your inbox—100% free.
+          </p>
+          <form id="footerLeadForm" onsubmit="handleFooterLeadSubmit(event)" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input
+              type="email"
+              required
+              placeholder="you@company.com"
+              aria-label="Email address for free starter pack"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-navy-dark border border-mint-soft/30 text-sm text-white placeholder:text-mint-cream/50 focus:outline-none focus:border-mint-vibrant"
+            />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-mint-vibrant text-navy text-sm font-bold hover:bg-mint-soft transition shrink-0 cursor-pointer">
+              Send Free Kit
+            </button>
+          </form>
+          <p id="footerLeadSuccess" class="hidden text-xs text-mint-vibrant font-semibold pt-1">
+            Unlocked! Your free Starter Pack has been added to your cart and is ready to download.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mint-cream/65">
+        <p>&copy; 2026 Verdant &amp; Vellum Digital Studio. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <span>Internal Business &amp; Personal License</span>
+          <span>Instant Digital Delivery</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Preview Modal -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border border-mint-border shadow-2xl overflow-hidden">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 bg-mint-cream border-b border-mint-border">
+        <span id="previewModalCategory" class="text-xs font-bold uppercase tracking-wider text-teal">Category</span>
+        <button onclick="closePreviewModal()" aria-label="Close preview" class="w-8 h-8 rounded-full bg-white border border-mint-border flex items-center justify-center text-navy hover:bg-navy hover:text-white transition cursor-pointer font-bold">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 max-h-[82vh] overflow-y-auto">
+        <div class="grid sm:grid-cols-12 gap-6 items-start">
+          <!-- Mockup Preview Box -->
+          <div id="previewModalGraphic" class="sm:col-span-5 rounded-2xl overflow-hidden border border-mint-border">
+            <!-- Injected SVG Mockup -->
+          </div>
+
+          <!-- Details -->
+          <div class="sm:col-span-7 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 id="previewModalTitle" class="font-editorial text-2xl font-bold text-navy leading-snug">Template Title</h3>
+              <span id="previewModalPrice" class="font-editorial text-2xl font-bold text-navy shrink-0">$0</span>
+            </div>
+
+            <div id="previewModalBadges" class="flex flex-wrap gap-1.5">
+              <!-- Format badges -->
+            </div>
+
+            <p id="previewModalDesc" class="text-sm text-muted leading-relaxed"></p>
+
+            <div class="pt-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Included Deliverables &amp; Sections:</p>
+              <ul id="previewModalFeatures" class="space-y-1.5 text-sm text-ink">
+                <!-- Feature bullets -->
+              </ul>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row gap-2.5">
+              <button id="previewModalAddBtn" class="flex-1 py-3 px-5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition shadow-sm cursor-pointer">
+                Add to Cart
+              </button>
+              <button onclick="closePreviewModal()" class="py-3 px-4 rounded-xl border border-mint-border bg-mint-cream text-navy font-semibold text-sm hover:bg-mint-soft/40 transition cursor-pointer">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Lead-Magnet Modal -->
+  <div id="leadMagnetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <div class="bg-white w-full max-w-lg rounded-3xl border border-mint-border shadow-2xl overflow-hidden">
+      <div class="bg-navy px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-mint-vibrant">Free Starter Pack ($0)</span>
+          <h3 id="leadModalTitle" class="font-editorial text-xl font-bold mt-0.5">Personal Time Tracker &amp; QMS Checklist</h3>
+        </div>
+        <button onclick="closeLeadMagnetModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-navy-light text-white hover:bg-teal flex items-center justify-center cursor-pointer font-bold">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-4">
+        <p class="text-sm text-muted leading-relaxed">
+          Download our instant-access starter bundle featuring an automated <strong>Weekly Time-Blocking &amp; Focus Tracker</strong> (CSV/Sheets) plus a ready-to-use <strong>ISO 9001 Document Control &amp; SOP Starter Checklist</strong>.
+        </p>
+
+        <form id="leadModalForm" onsubmit="handleLeadModalSubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">First Name</label>
+            <input type="text" required placeholder="Jordan" class="w-full px-3.5 py-2.5 rounded-xl bg-mint-cream/60 border border-mint-border text-sm text-ink focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">Work or Personal Email</label>
+            <input type="email" required placeholder="jordan@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-mint-cream/60 border border-mint-border text-sm text-ink focus:outline-none focus:border-navy" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-teal text-white font-bold text-sm hover:bg-teal-hover transition shadow-sm cursor-pointer">
+            Unlock Instant Free Download
+          </button>
+        </form>
+
+        <!-- Unlocked Instant Download Confirmation -->
+        <div id="leadModalUnlocked" class="hidden p-4 rounded-2xl bg-mint-cream border border-teal/40 text-ink space-y-3">
+          <div class="flex items-center gap-2 font-bold text-sm text-navy">
+            <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Your Starter Bundle is Ready!</span>
+          </div>
+          <p class="text-xs text-muted">
+            Click below to download the starter CSV/Markdown template bundle directly to your device, or complete checkout in your cart:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="downloadStarterBundleFile('time-tracker')" class="py-2.5 px-3 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition cursor-pointer">
+              Download Time Tracker (.csv)
+            </button>
+            <button onclick="downloadStarterBundleFile('qms-sop')" class="py-2.5 px-3 rounded-xl bg-teal text-white text-xs font-semibold hover:bg-teal-hover transition cursor-pointer">
+              Download QMS &amp; SOP Kit (.md)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-navy-dark/60 backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-mint-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col" aria-label="Shopping Cart">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-navy text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h3 class="font-editorial text-xl font-bold">Your Cart</h3>
+        <span id="drawerCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-mint-vibrant text-navy">0 items</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" aria-label="Close cart" class="w-8 h-8 rounded-full bg-navy-light text-white hover:bg-teal flex items-center justify-center cursor-pointer font-bold">
+        &times;
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4 bg-[#F7FBF6]">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Checkout Simulation Success Screen -->
+    <div id="checkoutSuccessPanel" class="hidden flex-1 overflow-y-auto p-6 space-y-5 bg-[#F7FBF6]">
+      <div class="p-5 rounded-2xl bg-mint-cream border border-teal/40 text-center space-y-2">
+        <div class="w-12 h-12 rounded-full bg-teal text-white mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="font-editorial text-xl font-bold text-navy">Order Confirmed!</h4>
+        <p class="text-xs text-muted">Your templates are unlocked. Click any file below to download immediately.</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="text-xs font-bold uppercase tracking-wider text-navy">Instant Download Links</p>
+        <div id="purchasedDownloadsList" class="space-y-2">
+          <!-- Downloadable items -->
+        </div>
+      </div>
+
+      <button onclick="resetAfterCheckout()" class="w-full py-3 rounded-xl border border-mint-border bg-white text-navy font-semibold text-sm hover:bg-mint-cream transition cursor-pointer">
+        Continue Browsing Templates
+      </button>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cartFooter" class="p-6 bg-mint-cream border-t border-mint-border space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-muted">
+          <span>Digital Delivery</span>
+          <span class="font-semibold text-teal">Instant Access ($0.00)</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-navy pt-1 border-t border-mint-border">
+          <span>Total</span>
+          <span id="cartTotalAmount" class="font-editorial text-xl">$0.00</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" onclick="simulateCheckout()" class="w-full py-3.5 px-5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+        Complete Instant Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-navy text-white text-sm shadow-xl border border-mint-vibrant/40">
+    <span class="w-2.5 h-2.5 rounded-full bg-mint-vibrant"></span>
+    <span id="toastMessage">Added to cart</span>
+  </div>
+
+  <script>
+    // Full Business QMS, SOP, User Manual, and Personal Time Tracking Catalog
+    const PRODUCTS = [
+      {
+        id: 'iso-9001-qms-toolkit',
+        title: 'ISO 9001 QMS Master Toolkit',
+        category: 'QMS & Compliance',
+        price: 29,
+        rating: '5.0',
+        reviews: 49,
+        formats: ['Excel (.xlsx)', 'Word (.docx)', 'Google Sheets'],
+        badge: 'Bestseller',
+        description: 'Complete Quality Management System framework featuring a Quality Manual template, Document Control Register, CAPA log, and Internal Audit Matrix.',
+        features: [
+          'ISO 9001:2015 aligned Quality Manual & Policy templates',
+          'Automated CAPA (Corrective & Preventive Action) tracker',
+          'Master Document Control & Revision Register (.xlsx)',
+          'Internal Audit Checklist & Non-Conformance Report (NCR)'
+        ],
+        graphicType: 'qms-navy',
+        downloadType: 'qms-sop'
+      },
+      {
+        id: 'sop-blueprint-kit',
+        title: 'Standard Operating Procedures (SOP) Blueprint',
+        category: 'SOPs & Manuals',
+        price: 19,
+        rating: '4.9',
+        reviews: 28,
+        formats: ['Word (.docx)', 'Google Docs', 'Canva'],
+        badge: 'Most Popular',
+        description: 'Step-by-step SOP architecture with RACI responsibility matrices, visual process flowcharts, safety callout blocks, and version control headers.',
+        features: [
+          '12 modular SOP templates (Operations, HR, QA, Safety)',
+          'Editable process flowchart & swimlane diagrams in Canva',
+          'Built-in RACI matrix & training sign-off sheet',
+          'Works seamlessly in Microsoft Word & Google Docs'
+        ],
+        graphicType: 'sop-teal',
+        downloadType: 'qms-sop'
+      },
+      {
+        id: 'technical-user-manual',
+        title: 'Technical User Manual Template Kit',
+        category: 'SOPs & Manuals',
+        price: 24,
+        rating: '4.9',
+        reviews: 24,
+        formats: ['Word (.docx)', 'Canva', 'PDF'],
+        badge: 'Pro Layout',
+        description: 'Clean, structured product & software user manual layouts with quick-start guides, troubleshooting tables, warning callouts, and appendix indexes.',
+        features: [
+          '32-page structured User Guide & Equipment Manual layout',
+          'Pre-styled Caution, Warning & Pro-Tip callout boxes',
+          'Troubleshooting matrix & spare parts / FAQ tables',
+          'Print-ready US Letter & A4 export presets'
+        ],
+        graphicType: 'manual-mint',
+        downloadType: 'qms-sop'
+      },
+      {
+        id: 'free-personal-time-tracker',
+        title: 'Automated Personal Time & Task Tracker',
+        category: 'Freebies',
+        price: 0,
+        rating: '5.0',
+        reviews: 63,
+        formats: ['Google Sheets', 'Excel (.xlsx)', 'CSV'],
+        badge: 'Free / $0',
+        description: 'Track daily time blocks, deep-work hours, billable vs. admin tasks, and weekly focus goals with automated category summary charts.',
+        features: [
+          '100% free personal & freelance productivity license',
+          'Automated SUMIFS weekly hours & category breakdown',
+          'Daily priority matrix & energy-level reflection log',
+          'Instant CSV & spreadsheet copy included'
+        ],
+        graphicType: 'tracker-free',
+        downloadType: 'time-tracker'
+      },
+      {
+        id: 'capa-doc-control-register',
+        title: 'CAPA, Risk & Document Control Register',
+        category: 'QMS & Compliance',
+        price: 22,
+        rating: '4.9',
+        reviews: 31,
+        formats: ['Excel (.xlsx)', 'Google Sheets'],
+        badge: 'Audit Ready',
+        description: 'Centralized compliance tracker for root-cause analysis, risk severity scoring (FMEA), supplier audits, and expiring controlled documents.',
+        features: [
+          'Automated overdue CAPA & document review alerts',
+          '5x5 Risk Assessment & FMEA scoring calculator',
+          'Approved Vendor List (AVL) & supplier scorecard',
+          'Executive KPI dashboard for management reviews'
+        ],
+        graphicType: 'capa-sheets',
+        downloadType: 'qms-sop'
+      },
+      {
+        id: 'employee-onboarding-sop',
+        title: 'Employee Onboarding & Training SOP Pack',
+        category: 'SOPs & Manuals',
+        price: 18,
+        rating: '4.8',
+        reviews: 19,
+        formats: ['Word (.docx)', 'Canva', 'PDF'],
+        badge: 'HR & Ops',
+        description: 'Standardize new-hire orientation, 30-60-90 day competency checklists, role manuals, and compliance acknowledgments.',
+        features: [
+          '30-60-90 Day Role Ramp-Up & Competency Tracker',
+          'Company Handbook & Safety Orientation SOP templates',
+          'Manager onboarding checklist & IT access log',
+          'Editable in Word, Google Docs, and free Canva'
+        ],
+        graphicType: 'onboarding-teal',
+        downloadType: 'qms-sop'
+      },
+      {
+        id: 'weekly-focus-energy-planner',
+        title: 'Deep-Work Time Blocking & KPI Planner',
+        category: 'Time Trackers',
+        price: 14,
+        rating: '4.9',
+        reviews: 37,
+        formats: ['Google Sheets', 'Excel (.xlsx)', 'PDF'],
+        badge: 'Productivity',
+        description: 'Plan 90-day quarterly objectives, allocate weekly time budgets across projects, and visualize planned vs. actual hours.',
+        features: [
+          'Planned vs. Actual hours variance dashboard',
+          'Quarterly OKR & milestone breakdown tracker',
+          'Printable undated daily time-blocking PDF sheets',
+          'Multi-project billable rate & utilization calculator'
+        ],
+        graphicType: 'focus-navy',
+        downloadType: 'time-tracker'
+      },
+      {
+        id: 'free-audit-checklist-bundle',
+        title: 'Internal Audit & Pre-Inspection Checklist',
+        category: 'Freebies',
+        price: 0,
+        rating: '5.0',
+        reviews: 42,
+        formats: ['PDF', 'Word (.docx)', 'Excel'],
+        badge: 'Free / $0',
+        description: 'Prepare for quality, workplace safety, or operational walkthroughs with a structured pass/fail scoring checklist and corrective action log.',
+        features: [
+          'Ready-to-print facility & process audit scoring sheet',
+          'Observation & corrective action follow-up table',
+          'Fully customizable for ISO, OSHA, or internal QA checks',
+          'Free instant download—no subscription required'
+        ],
+        graphicType: 'audit-free',
+        downloadType: 'qms-sop'
+      }
+    ];
+
+    const CATEGORIES = [
+      'All',
+      'QMS & Compliance',
+      'SOPs & Manuals',
+      'Time Trackers',
+      'Freebies'
+    ];
+
+    const FAQS = [
+      {
+        q: 'What file formats are included in the QMS, SOP, and User Manual kits?',
+        a: 'Every business documentation kit includes editable Microsoft Word (.docx) files, Google Docs compatible layouts, and visual process flowcharts in Canva (compatible with free Canva accounts). Spreadsheet trackers include both Microsoft Excel (.xlsx) and 1-click Google Sheets copy templates.'
+      },
+      {
+        q: 'Are the ISO 9001 QMS templates suitable for small and mid-sized businesses?',
+        a: 'Yes! Our QMS Master Toolkit and CAPA Register are specifically designed for growing companies, manufacturers, contractors, and service teams that want clean, audit-ready documentation without bloated enterprise software.'
+      },
+      {
+        q: 'How do the $0 Freebie templates work?',
+        a: 'You can add any $0 template to your cart and complete instant checkout without entering payment details, or click "Get Free Starter Pack" to immediately download the CSV Time Tracker and Markdown/Doc QMS & SOP checklist files.'
+      },
+      {
+        q: 'Can I customize the branding, logos, and numbering systems?',
+        a: 'Completely. All headers, document IDs (e.g., SOP-001, WI-102), color palettes, and tables are 100% unlocked and editable so you can apply your company logo and internal numbering conventions.'
+      }
+    ];
+
+    // State
+    let selectedCategory = 'All';
+    let searchQuery = '';
+    let cart = [];
+
+    // Bespoke SVG/CSS Mockup Thumbnails in the #05386B, #379683, #5CDB95, #8EE4AF, #EDF5E1 Palette
+    function renderProductMockup(product, isModal = false) {
+      const heightClass = isModal ? 'h-60' : 'h-48';
+      const designs = {
+        'qms-navy': `
+          <div class="${heightClass} bg-navy p-4 flex flex-col justify-between relative overflow-hidden text-white">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-navy-light text-mint-cream">Excel + Word</span>
+              <span class="text-mint-vibrant">ISO 9001:2015</span>
+            </div>
+            <div class="grid grid-cols-12 gap-2 items-end pt-2">
+              <div class="col-span-6 space-y-1.5">
+                <div class="font-editorial text-sm font-bold leading-tight text-white">ISO 9001 QMS Master Toolkit</div>
+                <div class="space-y-1 text-[9px] text-mint-cream/90">
+                  <div class="flex items-center gap-1"><span class="text-mint-vibrant font-bold">✓</span> Quality Manual</div>
+                  <div class="flex items-center gap-1"><span class="text-mint-vibrant font-bold">✓</span> CAPA &amp; NCR Log</div>
+                  <div class="flex items-center gap-1"><span class="text-mint-vibrant font-bold">✓</span> Audit Matrix</div>
+                </div>
+              </div>
+              <div class="col-span-6 bg-white rounded-lg p-2 text-ink shadow-md space-y-1.5">
+                <div class="flex justify-between text-[8px] font-bold text-navy border-b border-mint-border pb-1">
+                  <span>DOC-ID</span>
+                  <span class="text-teal">STATUS</span>
+                </div>
+                <div class="flex justify-between text-[8px]"><span>QM-01</span><span class="px-1 rounded bg-mint-soft/60 text-navy font-bold">Active</span></div>
+                <div class="flex justify-between text-[8px]"><span>SOP-04</span><span class="px-1 rounded bg-mint-soft/60 text-navy font-bold">Active</span></div>
+                <div class="flex justify-between text-[8px]"><span>CAPA-9</span><span class="px-1 rounded bg-mint-cream text-teal font-bold">Closed</span></div>
+              </div>
+            </div>
+          </div>
+        `,
+        'sop-teal': `
+          <div class="${heightClass} bg-teal p-4 flex flex-col justify-between relative overflow-hidden text-white">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-navy/30 text-mint-cream">Docs + Canva</span>
+              <span class="text-mint-cream">12 TEMPLATES</span>
+            </div>
+            <div class="grid grid-cols-12 gap-2 items-center pt-1">
+              <div class="col-span-7 space-y-1.5">
+                <div class="font-editorial text-sm font-bold leading-tight text-white">Standard Operating Procedures Blueprint</div>
+                <p class="text-[9px] text-mint-cream/90 leading-snug">Step-by-step workflows, RACI roles &amp; sign-off tables.</p>
+              </div>
+              <div class="col-span-5 bg-white rounded-lg p-2 text-ink shadow-md space-y-1.5">
+                <div class="text-[8px] font-bold text-navy">SOP Flow</div>
+                <div class="flex items-center gap-1 text-[8px]"><span class="w-3 h-3 rounded-full bg-navy text-white inline-flex items-center justify-center text-[7px]">1</span> Scope</div>
+                <div class="flex items-center gap-1 text-[8px]"><span class="w-3 h-3 rounded-full bg-teal text-white inline-flex items-center justify-center text-[7px]">2</span> Steps</div>
+                <div class="flex items-center gap-1 text-[8px]"><span class="w-3 h-3 rounded-full bg-mint-vibrant text-navy font-bold inline-flex items-center justify-center text-[7px]">3</span> Verify</div>
+              </div>
+            </div>
+          </div>
+        `,
+        'manual-mint': `
+          <div class="${heightClass} bg-gradient-to-br from-mint-vibrant to-mint-soft p-4 flex flex-col justify-between relative overflow-hidden text-navy">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-white/85 text-navy">Word + Canva</span>
+              <span class="text-navy">32 PAGES</span>
+            </div>
+            <div class="grid grid-cols-12 gap-2 items-end">
+              <div class="col-span-7 space-y-1">
+                <div class="font-editorial text-sm font-bold leading-tight text-navy">Technical User Manual Kit</div>
+                <p class="text-[9px] text-navy/85 leading-snug">Quick-start guides, safety warnings &amp; spec tables.</p>
+              </div>
+              <div class="col-span-5 bg-white rounded-lg p-2 shadow-md border border-navy/10 space-y-1.5">
+                <div class="text-[8px] font-bold text-navy">User Manual</div>
+                <div class="h-1.5 w-full bg-navy rounded"></div>
+                <div class="h-6 rounded bg-mint-cream border border-mint-border p-1 text-[7px] text-teal font-bold">! Safety Note</div>
+                <div class="h-1.5 w-3/4 bg-teal/50 rounded"></div>
+              </div>
+            </div>
+          </div>
+        `,
+        'tracker-free': `
+          <div class="${heightClass} bg-gradient-to-br from-mint-cream to-mint-soft/75 p-4 flex flex-col justify-between relative overflow-hidden text-navy border-b border-mint-border">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-white text-navy border border-mint-border">Google Sheets</span>
+              <span class="px-2 py-0.5 rounded bg-navy text-mint-vibrant">FREE / $0</span>
+            </div>
+            <div class="grid grid-cols-12 gap-2 items-end">
+              <div class="col-span-6 space-y-1">
+                <div class="font-editorial text-sm font-bold leading-tight text-navy">Personal Time &amp; Task Tracker</div>
+                <p class="text-[9px] text-muted leading-snug">Automated deep-work &amp; weekly focus logs.</p>
+              </div>
+              <div class="col-span-6 bg-white rounded-lg p-2 shadow-sm border border-mint-border space-y-1.5">
+                <div class="flex justify-between text-[8px] font-bold text-navy">
+                  <span>Focus Hours</span>
+                  <span class="text-teal">36.5h</span>
+                </div>
+                <div class="flex items-end gap-1 h-8">
+                  <div class="w-full bg-mint-soft rounded-t h-4"></div>
+                  <div class="w-full bg-mint-vibrant rounded-t h-6"></div>
+                  <div class="w-full bg-teal rounded-t h-7"></div>
+                  <div class="w-full bg-navy rounded-t h-8"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        'capa-sheets': `
+          <div class="${heightClass} bg-gradient-to-br from-navy to-teal p-4 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-white/15 text-mint-cream">Excel + Sheets</span>
+              <span class="text-mint-vibrant">FMEA &amp; CAPA</span>
+            </div>
+            <div class="bg-white rounded-xl p-3 text-ink shadow-md space-y-2">
+              <div class="flex justify-between items-center text-[10px] font-bold text-navy">
+                <span>Root Cause &amp; Risk Matrix</span>
+                <span class="px-1.5 py-0.5 rounded bg-mint-vibrant/40 text-navy">0 Overdue</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[9px]">
+                <div class="p-1.5 rounded bg-mint-cream"><div class="text-muted">Open</div><div class="font-bold text-navy">3</div></div>
+                <div class="p-1.5 rounded bg-mint-cream"><div class="text-muted">Verified</div><div class="font-bold text-teal">18</div></div>
+                <div class="p-1.5 rounded bg-mint-soft/50"><div class="text-muted">Score</div><div class="font-bold text-navy">99%</div></div>
+              </div>
+            </div>
+          </div>
+        `,
+        'onboarding-teal': `
+          <div class="${heightClass} bg-gradient-to-br from-teal to-navy p-4 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-white/15 text-mint-cream">Word + Canva</span>
+              <span class="text-mint-soft">30-60-90 DAY</span>
+            </div>
+            <div class="bg-white rounded-xl p-3 text-ink shadow-md space-y-2">
+              <div class="font-editorial text-xs font-bold text-navy">New Hire Ramp-Up Plan</div>
+              <div class="flex gap-1">
+                <span class="flex-1 h-2 rounded-full bg-navy"></span>
+                <span class="flex-1 h-2 rounded-full bg-teal"></span>
+                <span class="flex-1 h-2 rounded-full bg-mint-vibrant"></span>
+              </div>
+              <div class="flex justify-between text-[8px] font-bold text-muted">
+                <span>Day 30: SOPs</span>
+                <span>Day 60: Shadow</span>
+                <span>Day 90: Solo</span>
+              </div>
+            </div>
+          </div>
+        `,
+        'focus-navy': `
+          <div class="${heightClass} bg-gradient-to-br from-mint-soft/70 to-mint-cream p-4 flex flex-col justify-between text-navy border-b border-mint-border">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-navy text-white">Sheets + PDF</span>
+              <span class="text-teal">KPI PLANNER</span>
+            </div>
+            <div class="bg-white rounded-xl p-3 shadow-sm border border-mint-border space-y-1.5">
+              <div class="flex justify-between text-[10px] font-bold text-navy">
+                <span>Planned vs. Actual</span>
+                <span class="text-teal">94% On Target</span>
+              </div>
+              <div class="w-full h-2 bg-mint-cream rounded-full overflow-hidden">
+                <div class="w-[85%] h-full bg-teal rounded-full"></div>
+              </div>
+              <div class="flex justify-between text-[9px] text-muted">
+                <span>Deep Work: 22h</span>
+                <span>Admin: 6h</span>
+              </div>
+            </div>
+          </div>
+        `,
+        'audit-free': `
+          <div class="${heightClass} bg-gradient-to-br from-mint-cream to-white p-4 flex flex-col justify-between text-navy border-b border-mint-border">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-teal text-white">PDF + Word</span>
+              <span class="px-2 py-0.5 rounded bg-mint-vibrant text-navy">FREE / $0</span>
+            </div>
+            <div class="bg-white rounded-xl p-3 shadow-sm border border-mint-border space-y-1.5">
+              <div class="font-editorial text-xs font-bold text-navy">Pre-Inspection Audit Log</div>
+              <div class="space-y-1 text-[9px] text-ink">
+                <div class="flex justify-between"><span>1. Calibration Records</span><span class="font-bold text-teal">PASS</span></div>
+                <div class="flex justify-between"><span>2. Training Sign-Offs</span><span class="font-bold text-teal">PASS</span></div>
+                <div class="flex justify-between"><span>3. Emergency Egress</span><span class="font-bold text-navy">VERIFIED</span></div>
+              </div>
+            </div>
+          </div>
+        `
+      };
+      return designs[product.graphicType] || designs['qms-navy'];
+    }
+
+    // Render Category Filter Pills
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = selectedCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            role="tab"
+            aria-selected="${isActive}"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? 'bg-navy text-white shadow-sm'
+                : 'bg-mint-cream text-navy hover:bg-mint-soft/60 border border-mint-border'
+            }"
+          >
+            ${cat === 'Freebies' ? 'Freebies ($0)' : cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Filter & Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const statusBar = document.getElementById('filterStatusBar');
+      const statusText = document.getElementById('filterStatusText');
+
+      const filtered = PRODUCTS.filter((item) => {
+        const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.formats.some((f) => f.toLowerCase().includes(q));
+        return matchesCat && matchesSearch;
+      });
+
+      if (selectedCategory !== 'All' || searchQuery.trim() !== '') {
+        statusBar.classList.remove('hidden');
+        statusText.innerHTML = `Showing <strong>${filtered.length}</strong> ${filtered.length === 1 ? 'template' : 'templates'}${
+          selectedCategory !== 'All' ? ` in <strong>${selectedCategory}</strong>` : ''
+        }${searchQuery.trim() ? ` matching &ldquo;<strong>${escapeHtml(searchQuery)}</strong>&rdquo;` : ''}`;
+      } else {
+        statusBar.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((product) => {
+          const isFree = product.price === 0;
+          return `
+            <article class="card-lift bg-white rounded-2xl border border-mint-border overflow-hidden flex flex-col justify-between shadow-2xs">
+              <div>
+                <!-- Clickable Mockup Area -->
+                <div onclick="openPreviewModal('${product.id}')" class="relative cursor-pointer group">
+                  ${renderProductMockup(product, false)}
+                  <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                    <span class="px-3.5 py-1.5 rounded-full bg-white text-navy text-xs font-bold shadow-md">
+                      Quick Preview
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-5 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-teal uppercase tracking-wider">${product.category}</span>
+                    <div class="flex items-center gap-1 text-xs font-semibold text-navy">
+                      <span class="text-amber-500">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      <span class="text-muted">(${product.reviews})</span>
+                    </div>
+                  </div>
+
+                  <h3 onclick="openPreviewModal('${product.id}')" class="font-editorial text-lg font-bold text-navy leading-snug hover:text-teal transition cursor-pointer">
+                    ${product.title}
+                  </h3>
+
+                  <!-- Format Badges -->
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    ${product.formats
+                      .map(
+                        (fmt) =>
+                          `<span class="px-2 py-0.5 rounded-md bg-mint-cream text-navy text-[11px] font-semibold border border-mint-border">${fmt}</span>`
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Footer Actions -->
+              <div class="px-5 pb-5 pt-3 border-t border-mint-border/70 flex items-center justify-between gap-2">
+                <div>
+                  ${
+                    isFree
+                      ? `<span class="px-2.5 py-1 rounded-lg bg-navy text-mint-vibrant text-xs font-extrabold tracking-wide">FREE / $0</span>`
+                      : `<span class="font-editorial text-xl font-bold text-navy">$${product.price}</span>`
+                  }
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    onclick="openPreviewModal('${product.id}')"
+                    aria-label="Quick preview ${product.title}"
+                    class="px-3 py-2 rounded-xl border border-mint-border bg-mint-cream/70 text-navy text-xs font-semibold hover:bg-mint-soft/50 transition cursor-pointer"
+                  >
+                    Preview
+                  </button>
+                  <button
+                    onclick="addToCart('${product.id}')"
+                    class="px-3.5 py-2 rounded-xl ${
+                      isFree
+                        ? 'bg-teal hover:bg-teal-hover text-white'
+                        : 'bg-navy hover:bg-navy-light text-white'
+                    } text-xs font-semibold transition shadow-2xs cursor-pointer"
+                  >
+                    ${isFree ? 'Get Free' : 'Add to Cart'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Category & Search Controls
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function navSelectCategory(cat) {
+      selectCategory(cat);
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      selectedCategory = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    // Render FAQ Accordion
+    function renderFAQs() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = FAQS.map(
+        (faq, index) => `
+          <div class="accordion-item bg-white rounded-2xl border border-mint-border overflow-hidden ${index === 0 ? 'open' : ''}">
+            <button
+              onclick="toggleAccordion(this)"
+              class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-editorial text-base sm:text-lg font-bold text-navy hover:bg-mint-cream/60 transition cursor-pointer"
+            >
+              <span>${faq.q}</span>
+              <span class="accordion-icon w-7 h-7 rounded-full bg-mint-cream text-navy border border-mint-border flex items-center justify-center text-sm shrink-0">
+                ${index === 0 ? '−' : '+'}
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-6 pb-5 text-sm text-muted leading-relaxed border-t border-mint-border/70 pt-3">
+                  ${faq.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      ).join('');
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = item.classList.toggle('open');
+      icon.textContent = isOpen ? '−' : '+';
+    }
+
+    // Quick Preview Modal
+    function openPreviewModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('previewModalCategory').textContent = product.category;
+      document.getElementById('previewModalTitle').textContent = product.title;
+      document.getElementById('previewModalPrice').textContent = product.price === 0 ? 'FREE ($0)' : `$${product.price}.00`;
+      document.getElementById('previewModalDesc').textContent = product.description;
+      document.getElementById('previewModalGraphic').innerHTML = renderProductMockup(product, true);
+
+      document.getElementById('previewModalBadges').innerHTML = product.formats
+        .map(
+          (f) => `<span class="px-2.5 py-1 rounded-lg bg-mint-cream text-navy text-xs font-semibold border border-mint-border">${f}</span>`
+        )
+        .join('');
+
+      document.getElementById('previewModalFeatures').innerHTML = product.features
+        .map(
+          (feat) => `
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>${feat}</span>
+            </li>
+          `
+        )
+        .join('');
+
+      const addBtn = document.getElementById('previewModalAddBtn');
+      addBtn.textContent = product.price === 0 ? 'Add Free Template to Cart ($0)' : `Add to Cart — $${product.price}`;
+      addBtn.onclick = () => {
+        addToCart(product.id);
+        closePreviewModal();
+      };
+
+      const modal = document.getElementById('previewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('previewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Lead Magnet Modal & Forms
+    function openLeadMagnetModal() {
+      const modal = document.getElementById('leadMagnetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLeadMagnetModal() {
+      const modal = document.getElementById('leadMagnetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleLeadModalSubmit(e) {
+      e.preventDefault();
+      document.getElementById('leadModalForm').classList.add('hidden');
+      document.getElementById('leadModalUnlocked').classList.remove('hidden');
+      addToCart('free-personal-time-tracker', false);
+      showToast('Free Starter Pack unlocked & added to cart!');
+    }
+
+    function handleFooterLeadSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('footerLeadSuccess').classList.remove('hidden');
+      addToCart('free-personal-time-tracker', false);
+      showToast('Free Starter Pack added to your cart!');
+    }
+
+    // Generates real downloadable CSV Time Tracker or Markdown QMS/SOP Starter Template
+    function downloadStarterBundleFile(type = 'time-tracker') {
+      let filename = '';
+      let mimeType = '';
+      let content = '';
+
+      if (type === 'time-tracker') {
+        filename = 'Verdant_Automated_Personal_Time_Tracker_2026.csv';
+        mimeType = 'text/csv;charset=utf-8';
+        content = [
+          'Date,Day,Time Block,Task / Deliverable,Category,Planned Hours,Actual Hours,Energy Level (1-5),Billable (Yes/No),Notes',
+          '2026-12-14,Monday,08:00 - 10:30,ISO 9001 QMS Document Control Review,QMS & Compliance,2.5,2.5,5,Yes,Completed SOP-01 and SOP-04 sign-offs',
+          '2026-12-14,Monday,10:30 - 12:00,Draft Equipment User Manual Ch. 2,SOPs & Manuals,1.5,1.5,4,Yes,Added safety warning callouts and diagrams',
+          '2026-12-14,Monday,13:00 - 14:30,Weekly Client & CAPA Action Sync,Operations,1.5,1.25,4,No,All corrective actions on schedule',
+          '2026-12-15,Tuesday,08:30 - 11:00,Deep Work: New Hire Onboarding SOP,SOPs & Manuals,2.5,2.5,5,Yes,30-60-90 day checklist finalized',
+          '2026-12-15,Tuesday,11:00 - 12:00,Inbox Zero & Weekly KPI Audit,Admin & Planning,1.0,0.75,3,No,94% weekly target utilization'
+        ].join('\n');
+      } else {
+        filename = 'Verdant_QMS_and_SOP_Starter_Blueprint.md';
+        mimeType = 'text/markdown;charset=utf-8';
+        content = [
+          '# STANDARD OPERATING PROCEDURE (SOP) & QMS STARTER TEMPLATE',
+          '**Document ID:** SOP-OPS-001 | **Revision:** 1.0 | **Effective Date:** 2026-12-12 | **Owner:** Quality & Operations',
+          '',
+          '---',
+          '',
+          '## 1. Purpose & Scope',
+          'Define a standardized, repeatable workflow for document control, corrective actions (CAPA), and operational execution in alignment with ISO 9001:2015 Clause 7.5.',
+          '',
+          '## 2. Roles & Responsibilities (RACI)',
+          '- **Process Owner (Accountable):** Approves SOP revisions and verifies audit readiness.',
+          '- **Department Lead (Responsible):** Trains staff and enforces daily adherence.',
+          '- **Quality Assurance (Consulted):** Conducts quarterly internal audits and logs CAPAs.',
+          '',
+          '## 3. Step-by-Step Procedure',
+          '1. **Draft & Assign ID:** Assign a unique Document Control ID (`SOP-DEPT-###`) in the Master Register.',
+          '2. **Peer & Safety Review:** Verify regulatory/OSHA safety callouts and operational accuracy.',
+          '3. **Approval & Distribution:** Archive superseded versions and log employee training sign-offs.',
+          '',
+          '## 4. Revision History Log',
+          '| Version | Date | Author | Summary of Changes |',
+          '| :--- | :--- | :--- | :--- |',
+          '| 1.0 | 2026-12-12 | Operations Lead | Initial QMS & SOP baseline release |'
+        ].join('\n');
+      }
+
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Shopping Cart Logic
+    function addToCart(productId, openDrawer = false) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        showToast(`"${product.title}" is already in your cart`);
+      } else {
+        cart.push({ ...product });
+        showToast(`Added "${product.title}" to cart`);
+      }
+
+      document.getElementById('checkoutSuccessPanel').classList.add('hidden');
+      document.getElementById('cartItemsContainer').classList.remove('hidden');
+      document.getElementById('cartFooter').classList.remove('hidden');
+
+      updateCartUI();
+      if (openDrawer) toggleCartDrawer(true);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((item) => item.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.length;
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('drawerCountBadge').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('cartTotalAmount').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('checkoutBtn').disabled = count === 0;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-mint-cream text-navy border border-mint-border mx-auto flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-editorial text-lg font-bold text-navy">Your cart is empty</p>
+            <p class="text-xs text-muted max-w-xs mx-auto">Add a QMS toolkit, SOP blueprint, user manual, or grab one of our $0 free templates.</p>
+            <button onclick="toggleCartDrawer(false); navSelectCategory('Freebies');" class="mt-2 px-4 py-2 rounded-xl bg-teal text-white text-xs font-bold hover:bg-teal-hover transition cursor-pointer">
+              Browse $0 Freebies
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+            <div class="p-3.5 rounded-2xl bg-white border border-mint-border flex items-start justify-between gap-3 shadow-2xs">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teal">${item.category}</span>
+                <h4 class="font-editorial text-sm font-bold text-navy leading-snug">${item.title}</h4>
+                <p class="text-[11px] text-muted">${item.formats.join(' • ')}</p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end justify-between gap-2">
+                <span class="font-editorial text-base font-bold text-navy">${item.price === 0 ? 'FREE ($0)' : `$${item.price.toFixed(2)}`}</span>
+                <button onclick="removeFromCart('${item.id}')" class="text-[11px] text-muted hover:text-teal underline cursor-pointer">
+                  Remove
+                </button>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function simulateCheckout() {
+      if (cart.length === 0) return;
+
+      const downloadsList = document.getElementById('purchasedDownloadsList');
+      downloadsList.innerHTML = cart
+        .map(
+          (item) => `
+            <div class="p-3 rounded-xl bg-white border border-mint-border flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-navy">${item.title}</p>
+                <p class="text-[11px] text-muted">${item.formats.join(', ')}</p>
+              </div>
+              <button onclick="downloadStarterBundleFile('${item.downloadType}')" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-teal transition shrink-0 cursor-pointer">
+                Download
+              </button>
+            </div>
+          `
+        )
+        .join('');
+
+      document.getElementById('cartItemsContainer').classList.add('hidden');
+      document.getElementById('cartFooter').classList.add('hidden');
+      document.getElementById('checkoutSuccessPanel').classList.remove('hidden');
+
+      cart = [];
+      document.getElementById('cartBadge').textContent = '0';
+      document.getElementById('drawerCountBadge').textContent = 'Unlocked';
+    }
+
+    function resetAfterCheckout() {
+      document.getElementById('checkoutSuccessPanel').classList.add('hidden');
+      document.getElementById('cartItemsContainer').classList.remove('hidden');
+      document.getElementById('cartFooter').classList.remove('hidden');
+      updateCartUI();
+      toggleCartDrawer(false);
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // Search Input Listener
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Keyboard Escape closes modals/drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+        closeLeadMagnetModal();
+        toggleCartDrawer(false);
+      }
+    });
+
+    // Initialize Storefront
+    renderCategoryTabs();
+    renderProducts();
+    renderFAQs();
+    updateCartUI();
+  </script>
+</body>
+</html>
